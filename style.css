@@ -2834,3 +2834,75 @@ audio.reproductor-oculto {
         padding: 8px 10px !important;
         gap: 6px !important;
     }
+    .logo-container-principal {
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100%;
+    }
+
+    .logo-imagen-sls {
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .logo-nombre-principal {
+        font-size: clamp(0.95rem, 4.2vw, 1.12rem) !important;
+        white-space: nowrap !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .logo-subtitulo-secundario {
+        font-size: 0.58rem !important;
+        letter-spacing: 0.4px !important;
+        white-space: nowrap !important;
+    }
+    .logo-container-principal {
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100%;
+    }
+
+    .logo-imagen-sls {
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .logo-nombre-principal {
+        font-size: clamp(0.95rem, 4.2vw, 1.12rem) !important;
+        white-space: nowrap !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .logo-subtitulo-secundario {
+        font-size: 0.58rem !important;
+        letter-spacing: 0.4px !important;
+        white-space: nowrap !important;
+    }
+  .logo-container-principal {
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100%;
+    }
+
+    .logo-imagen-sls {
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .logo-nombre-principal {
+        font-size: clamp(0.95rem, 4.2vw, 1.12rem) !important;
+        white-space: nowrap !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .logo-subtitulo-secundario {
+        font-size: 0.58rem !important;
+        letter-spacing: 0.4px !important;
+        white-space: nowrap !important;
+    }
