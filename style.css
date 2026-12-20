@@ -2827,3 +2827,10 @@ audio.reproductor-oculto {
         padding: 18px !important;
     }
 }
+    header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1000 !important;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+    }
