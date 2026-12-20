@@ -38,7 +38,7 @@ Accede directamente desde el navegador a través de la URL publicada en la secci
 2. Ejecutar en local:bash
 git clone https://github.com/Sebastian-creator78/Mi_proyecto-_WebLocutor.git
 cd Mi_proyecto-_WebLocutor
-Usa el código con precaución.
+
 Abre el archivo index.html en tu navegador o mediante la extensión Live Server en Visual Studio Code.
 
 🗺️ Próximas Mejoras (Roadmap)
