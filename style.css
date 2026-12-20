@@ -2629,3 +2629,201 @@ body.modo-claro .casting-foto-wrapper {
 audio.reproductor-oculto {
   display: none !important;
 }
+/* =========================================================
+   OPTIMIZACIÓN RESPONSIVA MÓVIL (PANTALLAS <= 768px Y 420px)
+   ========================================================= */
+@media (max-width: 768px) {
+    header {
+        position: relative !important;
+        padding: 12px 14px !important;
+        gap: 10px !important;
+    }
+
+    .logo-container-principal {
+        flex-direction: row !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .logo-imagen-sls {
+        height: 40px !important;
+    }
+
+    .logo-nombre-principal {
+        font-size: 1.15rem !important;
+    }
+
+    .logo-subtitulo-secundario {
+        font-size: 0.65rem !important;
+        letter-spacing: 0.8px !important;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center !important;
+        gap: 4px 6px !important;
+    }
+
+    nav a,
+    .btn-desplegable {
+        padding: 6px 9px !important;
+        font-size: 0.86rem !important;
+    }
+
+    .contenido-desplegable {
+        position: fixed !important;
+        top: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 88vw !important;
+        max-width: 300px !important;
+        z-index: 2000 !important;
+    }
+
+    .bandera-header {
+        width: 34px !important;
+        margin-left: 4px !important;
+    }
+
+    .utilidades-header {
+        margin-left: 4px !important;
+        padding-left: 8px !important;
+        gap: 5px !important;
+    }
+
+    .btn-utilidad,
+    .select-idioma {
+        padding: 5px 8px !important;
+        font-size: 0.82rem !important;
+    }
+
+    .seccion-unificada-fondo,
+    .seccion-noticias-fondo {
+        background-attachment: scroll !important;
+    }
+
+    .hero-elegante {
+        padding: 32px 16px 36px 16px !important;
+    }
+
+    .hero-eyebrow {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.7rem !important;
+        padding: 6px 10px !important;
+        line-height: 1.4;
+    }
+
+    .hero-titulo-elegante {
+        font-size: 2.05rem !important;
+        line-height: 1.15 !important;
+    }
+
+    .hero-bajada-elegante {
+        font-size: 0.96rem !important;
+    }
+
+    .pie-retrato-elegante {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    .subtitulo-un-renglon {
+        white-space: normal !important;
+    }
+
+    .container,
+    .seccion-home-limpia {
+        padding: 38px 16px !important;
+    }
+
+    .section-title,
+    .titulo-editorial {
+        font-size: 1.75rem !important;
+    }
+
+    .puente-estudio-grid,
+    .conteo-trayectoria-grid,
+    .grid-servicios-fino,
+    .grid-resenas-principal,
+    .grid-2,
+    .grid-3,
+    .noticias-grid-premium,
+    .container-valores {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    .seccion-videos .grid-2 {
+        grid-template-columns: 1fr !important;
+        row-gap: 20px !important;
+    }
+
+    .seccion-videos .card {
+        max-width: 100% !important;
+        min-height: auto !important;
+    }
+
+    .seccion-videos .grid-2 > .card:nth-child(1),
+    .seccion-videos .grid-2 > .card:nth-child(2),
+    .seccion-videos .grid-2 > .card:nth-child(3) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .reproductor-flotante-bar {
+        flex-wrap: wrap;
+        padding: 10px 14px !important;
+        gap: 8px !important;
+    }
+
+    .rep-info-pista {
+        min-width: 0 !important;
+        flex: 1;
+    }
+
+    .rep-controles-centrales {
+        width: 100%;
+        order: 3;
+    }
+
+    .whatsapp-burbuja {
+        width: 48px !important;
+        height: 48px !important;
+        right: 14px !important;
+        bottom: 14px !important;
+    }
+
+    .modal-overlay {
+        top: 0 !important;
+        height: 100% !important;
+        padding: 12px !important;
+    }
+
+    .modal-texto-contenedor {
+        padding: 18px !important;
+    }
+
+    .modal-texto-contenedor h2 {
+        font-size: 1.35rem !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .puente-relojes {
+        gap: 8px !important;
+    }
+
+    .reloj-valor {
+        font-size: 1.45rem !important;
+    }
+
+    .card,
+    .tarjeta-servicio-fino,
+    .caja-nueva-resena {
+        padding: 18px !important;
+    }
+}
