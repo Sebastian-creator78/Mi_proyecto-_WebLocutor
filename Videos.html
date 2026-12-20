@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producciones - Sebastián Sánchez</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA FUNDIR Y ALINEAR EL LOGO Y EL MENÚ */
+        .logo-container-principal {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        .logo-imagen-sls {
+            height: 52px;
+            width: auto;
+            display: block;
+            mix-blend-mode: screen;
+            background: transparent;
+            -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+            mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+        }
+        body.modo-claro .logo-imagen-sls {
+            mix-blend-mode: normal;
+            -webkit-mask-image: none;
+            mask-image: none;
+            border-radius: 6px;
+        }
+        .logo-textos-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .logo-nombre-principal {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            transition: color 0.2s ease;
+        }
+        .logo-nombre-principal:hover {
+            color: var(--gold, #d4af37);
+        }
+        .logo-subtitulo-secundario {
+            font-size: 0.75rem;
+            color: var(--gold, #d4af37);
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+        body.modo-claro .logo-nombre-principal {
+            color: var(--text-main, #111111);
+        }
+        body.modo-claro .logo-subtitulo-secundario {
+            color: #9a6b00;
+        }
+
+        /* Asegura que las secciones del menú mantengan el estilo de SECCIONES_2.png */
+        header nav a,
+        header nav a:link,
+        header nav a:visited {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.2px;
+            transition: color 0.2s ease;
+        }
+        header nav a:hover,
+        header nav a:focus {
+            color: var(--gold, #d4af37);
+            text-decoration: none;
+        }
+        header nav a.activo,
+        header nav a[aria-current="page"] {
+            color: var(--gold, #d4af37) !important;
+            text-decoration: none;
+        }
+        body.modo-claro header nav a,
+        body.modo-claro header nav a:link,
+        body.modo-claro header nav a:visited {
+            color: var(--text-main, #111111);
+        }
+        body.modo-claro header nav a:hover,
+        body.modo-claro header nav a.activo,
+        body.modo-claro header nav a[aria-current="page"] {
+            color: #9a6b00 !important;
+        }
+
+        /* Fila inferior centrada para la tercera tarjeta */
+        .tarjeta-centrada-inferior {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera / Menú de navegación -->
+    <header>
+        <a href="Home.html" class="logo-container-principal">
+            <img src="Imagenes/logotipo.png" alt="SLS Comunicación" class="logo-imagen-sls">
+            <div class="logo-textos-wrapper">
+                <span class="logo-nombre-principal">SEBASTIÁN SÁNCHEZ</span>
+                <span class="logo-subtitulo-secundario" data-i18n="subtitulo">Comunicación &amp; Producciones Audiovisuales</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="Home.html" data-i18n="nav_inicio">Inicio</a>
+            
+            <div class="menu-desplegable">
+                <button class="btn-desplegable" data-i18n="nav_trabajos">Trabajos ▼</button>
+                <div class="contenido-desplegable">
+                    <a href="Demos.html" data-i18n="nav_demos">🎙️ Demos de Voz</a>
+                    <a href="Videos.html" class="activo" aria-current="page" data-i18n="nav_producciones">📺 Producciones</a>
+                    <a href="Portafolio.html" data-i18n="nav_clientes">🌍 Clientes</a>
+                </div>
+            </div>
+
+            <div class="menu-desplegable">
+                <button class="btn-desplegable" data-i18n="nav_servicios">Servicios ▼</button>
+                <div class="contenido-desplegable">
+                    <a href="Locucion.html" data-i18n="nav_locucion">🎧 Locución Comercial</a>
+                    <a href="Doblaje.html" data-i18n="nav_doblaje">🎭 Doblaje &amp; Elenco</a>
+                    <a href="Estudio.html" data-i18n="nav_estudio">🖥️ Estudio Remoto</a>
+                </div>
+            </div>
+
+            <a href="Noticias.html" data-i18n="nav_noticias">Noticias</a>
+            <a href="Contacto.html" data-i18n="nav_contacto">Contacto</a>
+            
+            <img src="Imagenes/BAND AR ES.jpg" alt="Mercado Argentina y España" class="bandera-header">
+
+            <div class="utilidades-header">
+                <button id="btn-voz" class="btn-utilidad" title="Escuchar contenido de la página" aria-label="Leer página en voz alta">🔊</button>
+                <button id="btn-tema" class="btn-utilidad" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema">☀️</button>
+                <select id="selector-idioma" class="select-idioma" aria-label="Seleccionar idioma">
+                    <option value="es">ES</option>
+                    <option value="ca">CA</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido de la sección de Videos -->
+    <main class="seccion-videos container">
+        <h2 class="section-title">Porfolio</h2>
+        
+        <div class="grid-2" style="justify-content: center;">
+            <!-- Tarjeta 1: Radio 10 -->
+            <div class="card" style="max-width: 350px; margin: 0 auto; text-align: center;">
+                <h3>Informativo para Radio</h3>
+                <p>Servicio Informativo cada 30 minutos</p>
+                
+                <div class="contenedor-video-estilo" style="position: relative;">
+                    <img id="portada-video"
+                         src="Imagenes/PORTADA DEMO VIDEO.jpg"
+                         alt="Portada Informativo Radio 10"
+                         style="max-width: 100%; height: auto; border-radius: 8px; cursor: pointer; display: inline-block;"
+                         onclick="this.style.display='none'; const vid=document.getElementById('mi-video'); vid.style.display='inline-block'; vid.play();">
+                    
+                    <video id="mi-video" controls style="max-width: 100%; height: auto; border-radius: 8px; display: none;">
+                        <source src="Videos/VIDSEBARADIO10.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Radio Del Plata -->
+            <div class="card" style="max-width: 350px; margin: 0 auto; text-align: center;">
+                <h3>Panorama de Noticias</h3>
+                <p>Locución informativa con titulares</p>
+
+                <div class="contenedor-video-estilo" style="position: relative;">
+                    <img id="portada-video-delplata"
+                         src="Imagenes/DEL PLATA PANORAMA.jpg"
+                         alt="Panorama de Noticias del Mediodía 2021 - Radio Del Plata"
+                         style="max-width: 100%; height: auto; border-radius: 8px; cursor: pointer; display: inline-block;"
+                         onclick="this.style.display='none'; const vid=document.getElementById('video-delplata'); vid.style.display='inline-block'; vid.play();">
+                    
+                    <video id="video-delplata" controls style="max-width: 100%; height: auto; border-radius: 8px; display: none;">
+                        <source src="Videos/VIDEO R DEL PLATA.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta 3: Info Radio Del Plata (centrada abajo en el medio) -->
+        <div class="tarjeta-centrada-inferior">
+            <div class="card" style="max-width: 350px; width: 100%; margin: 0 auto; text-align: center;">
+                <h3>Informativo para Radio</h3>
+                <p>Servicio Informativo cada 30 minutos</p>
+
+                <div class="contenedor-video-estilo" style="position: relative;">
+                    <img id="portada-video-info-delplata"
+                         src="Imagenes/DEL PLATA INFO.jpg"
+                         alt="Portada Info - Radio Del Plata"
+                         style="max-width: 100%; height: auto; border-radius: 8px; cursor: pointer; display: inline-block;"
+                         onclick="this.style.display='none'; const vid=document.getElementById('video-info-delplata'); vid.style.display='inline-block'; vid.play();">
+                    
+                    <video id="video-info-delplata" controls style="max-width: 100%; height: auto; border-radius: 8px; display: none;">
+                        <source src="Videos/INFO R DEL PLATA.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCRIPTS AL FINAL -->
+    <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

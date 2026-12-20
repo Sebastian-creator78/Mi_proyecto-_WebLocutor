@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticia | Sebastián Sánchez</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tu barra superior de navegación real y fija -->
+    <body>
+        <!-- REEMPLAZA TU HEADER ANTIGUO POR ESTE -->
+        <header>
+            <div class="logo">SEBASTIÁN SÁNCHEZ <span data-i18n="subtitulo">Comunicación &amp; Producciones Audiovisuales</span></div>
+            <nav>
+                <a href="Home.html" data-i18n="nav_inicio">Inicio</a>
+                
+                <div class="menu-desplegable">
+                    <button class="btn-desplegable" data-i18n="nav_trabajos">Trabajos ▼</button>
+                    <div class="contenido-desplegable">
+                        <a href="Demos.html" data-i18n="nav_demos">🎙️ Demos de Voz</a>
+                        <a href="Videos.html" data-i18n="nav_producciones">📺 Producciones</a>
+                        <a href="Portafolio.html" data-i18n="nav_clientes">🌍 Clientes</a>
+                        <a href="Galeria.html" data-i18n="nav_galeria">🖼️ Galería</a>
+                    </div>
+                </div>
+    
+                <div class="menu-desplegable">
+                    <button class="btn-desplegable" data-i18n="nav_servicios">Servicios ▼</button>
+                    <div class="contenido-desplegable">
+                        <a href="Locucion.html" data-i18n="nav_locucion">🎧 Locución Comercial</a>
+                        <a href="Doblaje.html" data-i18n="nav_doblaje">🎭 Doblaje &amp; Elenco</a>
+                        <a href="Estudio.html" data-i18n="nav_estudio">🖥️ Estudio Remoto</a>
+                    </div>
+                </div>
+    
+                <a href="Noticias.html" data-i18n="nav_noticias">Noticias</a>
+                <a href="Contacto.html" data-i18n="nav_contacto">Contacto</a>
+                
+                <img src="Imagenes/BAND AR ES.jpg" alt="Mercado Argentina y España" class="bandera-header">
+    
+                <!-- NUEVO BLOQUE DE ACCESIBILIDAD, TEMA E IDIOMA -->
+                <div class="utilidades-header">
+                    <button id="btn-voz" class="btn-utilidad" title="Escuchar contenido de la página" aria-label="Leer página en voz alta">🔊</button>
+                    <button id="btn-tema" class="btn-utilidad" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema">☀️</button>
+                    <select id="selector-idioma" class="select-idioma" aria-label="Seleccionar idioma">
+                        <option value="es">ES</option>
+                        <option value="ca">CA</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+            </nav>
+        </header>
+    
+        <!-- AQUÍ SIGUE EL CONTENIDO NORMAL DE TU PÁGINA (<main>...) -->
+    <!-- CONTENEDOR DINÁMICO DEL ARTÍCULO -->
+    <main class="container" style="max-width: 850px; padding-top: 50px;">
+        <a href="Noticias.html" class="btn-outline" style="margin-bottom: 30px; display: inline-block;">← Volver a Noticias</a>
+        
+        <div style="margin-bottom: 15px;">
+            <span id="art-etiqueta" class="noticia-etiqueta"></span>
+            <span id="art-fecha" class="date" style="margin-left: 10px;"></span>
+        </div>
+        
+        <h1 id="art-titulo" style="font-size: 2.2rem; color: #fff; margin-bottom: 25px; line-height: 1.3;"></h1>
+        
+        <div style="width: 100%; max-height: 420px; overflow: hidden; border-radius: 10px; margin-bottom: 35px; border: 1px solid var(--border-subtle);">
+            <img id="art-imagen" src="" alt="" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <!-- Aquí se inyecta todo el texto completo desde JS -->
+        <div id="art-cuerpo" style="font-size: 1.08rem; line-height: 1.8; color: var(--text-muted); display: flex; flex-direction: column; gap: 22px;">
+        </div>
+    </main>
+
+    <footer style="margin-top: 80px;">
+        <p>&copy; 2026 Sebastián Sánchez — Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Script que lee el ID y rellena la página automáticamente -->
+    <script src="noticias.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Leer el parámetro ?id= de la URL (ej: articulo.html?id=0)
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id");
+
+            if (id !== null && listaNoticias[id]) {
+                const n = listaNoticias[id];
+                document.getElementById("art-etiqueta").textContent = n.etiqueta;
+                document.getElementById("art-fecha").textContent = n.fecha;
+                document.getElementById("art-titulo").textContent = n.titulo;
+                document.getElementById("art-imagen").src = n.imagen;
+                document.getElementById("art-imagen").alt = n.alt;
+                document.getElementById("art-cuerpo").innerHTML = n.cuerpo;
+                document.title = `${n.titulo} | Sebastián Sánchez`;
+            } else {
+                document.getElementById("art-cuerpo").innerHTML = "<p>Noticia no encontrada.</p>";
+            }
+        });
+    </script>
+    <script src="accesibilidad.js"></script>
+    <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>
+
+

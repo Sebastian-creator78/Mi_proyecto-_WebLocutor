@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galería | Sebastián Sánchez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      header .logo-container-principal {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+
+      header .logo-imagen-sls {
+        height: 50px;
+        width: auto;
+        display: block;
+        mix-blend-mode: screen;
+        background: transparent;
+      }
+
+      header .logo-textos-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+      }
+
+      header .logo-nombre-principal {
+        color: #ffffff;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: 0.8px;
+        line-height: 1.1;
+        text-decoration: none;
+      }
+
+      header .logo-subtitulo-secundario {
+        color: #d4af37;
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+        margin-top: 2px;
+        text-decoration: none;
+      }
+
+      body.modo-claro header .logo-nombre-principal {
+        color: #111111;
+      }
+
+      body.modo-claro header .logo-subtitulo-secundario {
+        color: #9a6b00;
+      }
+
+      /* Contenedor flexible: 2 tarjetas arriba y la 3.ª centrada abajo con igual medida */
+.galeria-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.galeria-item {
+  flex: 0 1 calc(50% - 12px);
+  max-width: calc(50% - 12px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #141418;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Marco rectangular alto para ver la imagen completa sin recortes */
+.galeria-marco {
+  width: 100%;
+  height: 400px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0d10;
+}
+
+.galeria-marco img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.galeria-pie {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.galeria-pie strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.galeria-pie span {
+  color: #b8b8c2;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Modo claro */
+body.modo-claro .galeria-item {
+  background: #ffffff;
+  border-color: rgba(154, 107, 0, 0.35);
+}
+
+body.modo-claro .galeria-marco {
+  background: #f2f2f5;
+}
+
+body.modo-claro .galeria-pie strong {
+  color: #111111;
+}
+
+body.modo-claro .galeria-pie span {
+  color: #4a4a55;
+}
+
+/* Adaptación a pantallas más angostas */
+@media (max-width: 820px) {
+  .galeria-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .galeria-marco {
+    height: 320px;
+  }
+}
+
+@media (max-width: 820px) {
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-item,
+  .galeria-item:nth-child(1),
+  .galeria-item:nth-child(2),
+  .galeria-item:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+      @media (max-width: 700px) {
+        .galeria-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .galeria-item,
+        .galeria-item:nth-child(3) {
+          grid-column: auto;
+        }
+      }
+
+      /* Contenedor rectangular más alto para ver la foto entera sin recortes */
+      .galeria-marco {
+        width: 100%;
+        height: 400px;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0d0d10;
+      }
+
+      .galeria-marco img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .galeria-pie {
+        flex: 1;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 4px;
+      }
+
+      .galeria-pie strong {
+        display: block;
+        color: #ffffff;
+        font-size: 0.98rem;
+      }
+
+      .galeria-pie span {
+        color: #b8b8c2;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      body.modo-claro .galeria-item {
+        background: #ffffff;
+        border-color: rgba(154, 107, 0, 0.35);
+      }
+
+      body.modo-claro .galeria-marco {
+        background: #f2f2f5;
+      }
+
+      body.modo-claro .galeria-pie strong {
+        color: #111111;
+      }
+
+      body.modo-claro .galeria-pie span {
+        color: #4a4a55;
+      }
+
+      @media (max-width: 700px) {
+        .galeria-marco {
+          height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER UNIFICADO -->
+    <header>
+      <a href="Home.html" class="logo-container-principal">
+        <img
+          src="Imagenes/logotipo.png"
+          alt="SLS Comunicación"
+          class="logo-imagen-sls"
+        />
+        <div class="logo-textos-wrapper">
+          <span class="logo-nombre-principal">SEBASTIÁN SÁNCHEZ</span>
+          <span class="logo-subtitulo-secundario" data-i18n="subtitulo"
+            >Comunicación &amp; Producciones Audiovisuales</span
+          >
+        </div>
+      </a>
+
+      <nav>
+        <a href="Home.html" data-i18n="nav_inicio">Inicio</a>
+
+        <div class="menu-desplegable">
+          <button class="btn-desplegable activo" data-i18n="nav_trabajos">
+            Trabajos ▼
+          </button>
+          <div class="contenido-desplegable">
+            <a href="Demos.html" data-i18n="nav_demos">🎙️ Demos de Voz</a>
+            <a href="Videos.html" data-i18n="nav_producciones"
+              >📺 Producciones</a
+            >
+            <a href="Portafolio.html" data-i18n="nav_clientes">🌍 Clientes</a>
+            <a
+              href="Galeria.html"
+              class="activo"
+              aria-current="page"
+              data-i18n="nav_galeria"
+              >🖼️ Galería</a
+            >
+          </div>
+        </div>
+
+        <div class="menu-desplegable">
+          <button class="btn-desplegable" data-i18n="nav_servicios">
+            Servicios ▼
+          </button>
+          <div class="contenido-desplegable">
+            <a href="Locucion.html" data-i18n="nav_locucion"
+              >🎧 Locución Comercial</a
+            >
+            <a href="Doblaje.html" data-i18n="nav_doblaje"
+              >🎭 Doblaje &amp; Elenco</a
+            >
+            <a href="Estudio.html" data-i18n="nav_estudio">🖥️ Estudio Remoto</a>
+          </div>
+        </div>
+
+        <a href="Noticias.html" data-i18n="nav_noticias">Noticias</a>
+        <a href="Contacto.html" data-i18n="nav_contacto">Contacto</a>
+
+        <img
+          src="Imagenes/BAND AR ES.jpg"
+          alt="Mercado Argentina y España"
+          class="bandera-header"
+        />
+
+        <div class="utilidades-header">
+          <button
+            id="btn-voz"
+            class="btn-utilidad"
+            title="Escuchar contenido de la página"
+            aria-label="Leer página en voz alta"
+          >
+            🔊
+          </button>
+          <button
+            id="btn-tema"
+            class="btn-utilidad"
+            title="Cambiar entre modo claro y oscuro"
+            aria-label="Cambiar tema"
+          >
+            ☀️
+          </button>
+          <select
+            id="selector-idioma"
+            class="select-idioma"
+            aria-label="Seleccionar idioma"
+          >
+            <option value="es">ES</option>
+            <option value="ca">CA</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+
+    <section class="container">
+      <h2 class="section-title">Galería</h2>
+     
+
+      <div class="galeria-grid">
+        <article class="galeria-item">
+          <div class="galeria-marco">
+            <img
+              src="Imagenes/FOTOS EN LA RADIO/foto-r10.jpg"
+              alt="Sebastián Sánchez en cabina de Radio 10"
+            />
+          </div>
+          <div class="galeria-pie">
+            <strong>Conducción en AM 710 - Radio 10</strong>
+           </div>
+        </article>
+
+        <article class="galeria-item">
+          <div class="galeria-marco">
+            <img
+              src="Imagenes/FOTOS EN LA RADIO/foto-aire.jpeg"
+              alt="Grabación frente al micrófono con cartel AIRE"
+            />
+          </div>
+          <div class="galeria-pie">
+            <strong>Locucion y grabacion en estudio</strong>
+          </div>
+        </article>
+
+        <article class="galeria-item">
+          <div class="galeria-marco">
+            <img
+              src="Imagenes/FOTOS EN LA RADIO/Seba-info.jpeg"
+              alt="Sebastián Sánchez junto al micrófono en informativos"
+            />
+          </div>
+          <div class="galeria-pie">
+            <strong>"Siempre Noticias"</strong>
+            <span>Segmento informativo cada 30 minutos</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Sebastián Sánchez — Todos los derechos reservados</p>
+    </footer>
+
+    <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+    <script>
+        (function () {
+          const RUTA_LOGO_CLARO = "Imagenes/logotipoblanco.png";
+    
+          function aplicarLogoSegunTema() {
+            const logo = document.querySelector("header .logo-imagen-sls");
+            if (!logo) return;
+    
+            if (!logo.dataset.srcOriginal) {
+              logo.dataset.srcOriginal = logo.getAttribute("src");
+            }
+    
+            const esModoClaro = document.body.classList.contains("modo-claro");
+            const nuevaRuta = esModoClaro ? RUTA_LOGO_CLARO : logo.dataset.srcOriginal;
+    
+            if (logo.getAttribute("src") !== nuevaRuta) {
+              logo.setAttribute("src", nuevaRuta);
+            }
+    
+            logo.style.mixBlendMode = esModoClaro ? "normal" : "screen";
+            logo.style.background = esModoClaro ? "#ffffff" : "transparent";
+          }
+    
+          document.addEventListener("DOMContentLoaded", () => {
+            aplicarLogoSegunTema();
+    
+            const observador = new MutationObserver(aplicarLogoSegunTema);
+            observador.observe(document.body, {
+              attributes: true,
+              attributeFilter: ["class"]
+            });
+          });
+        })();
+      </script>
+    </body>
+    </html>
+  </body>
+</html>

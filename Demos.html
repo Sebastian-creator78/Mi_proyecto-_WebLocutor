@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demos y Trabajos | Sebastián Sánchez</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA FUNDIR Y ALINEAR EL LOGO PERFECTAMENTE */
+        .logo-container-principal {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        .logo-imagen-sls {
+            height: 52px;
+            width: auto;
+            display: block;
+            mix-blend-mode: screen; /* Esto funde los negros del logo con el fondo de la web */
+            background: transparent;
+        }
+        .logo-textos-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .logo-nombre-principal {
+            text-decoration: none;
+            color: #f0f0f0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+        .logo-nombre-principal:hover {
+            color: #d4af37; /* Tonalidad dorada al pasar el ratón */
+        }
+        .logo-subtitulo-secundario {
+            font-size: 0.75rem;
+            color: #999;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- BLOQUE DEL LOGOTIPO ENLAZADO Y FUNDIDO -->
+        <a href="Home.html" class="logo-container-principal">
+            <img src="Imagenes/Logotipo.png" alt="SLS Comunicación" class="logo-imagen-sls">
+            <div class="logo-textos-wrapper">
+                <span class="logo-nombre-principal">SEBASTIÁN SÁNCHEZ</span>
+                <span class="logo-subtitulo-secundario" data-i18n="subtitulo">Comunicación &amp; Producciones Audiovisuales</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="Home.html" data-i18n="nav_inicio">Inicio</a>
+            
+            <div class="menu-desplegable">
+                <button class="btn-desplegable" data-i18n="nav_trabajos">Trabajos ▼</button>
+                <div class="contenido-desplegable">
+                    <a href="Demos.html" data-i18n="nav_demos">🎙️ Demos de Voz</a>
+                    <a href="Videos.html" data-i18n="nav_producciones">📺 Producciones</a>
+                    <a href="Portafolio.html" data-i18n="nav_clientes">🌍 Clientes</a>
+                </div>
+            </div>
+
+            <div class="menu-desplegable">
+                <button class="btn-desplegable" data-i18n="nav_servicios">Servicios ▼</button>
+                <div class="contenido-desplegable">
+                    <a href="Locucion.html" data-i18n="nav_locucion">🎧 Locución Comercial</a>
+                    <a href="Doblaje.html" data-i18n="nav_doblaje">🎭 Doblaje &amp; Elenco</a>
+                    <a href="Estudio.html" data-i18n="nav_estudio">🖥️ Estudio Remoto</a>
+                </div>
+            </div>
+
+            <a href="Noticias.html" data-i18n="nav_noticias">Noticias</a>
+            <a href="Contacto.html" data-i18n="nav_contacto">Contacto</a>
+            
+            <img src="Imagenes/BAND AR ES.jpg" alt="Mercado Argentina y España" class="bandera-header">
+
+            <!-- BLOQUE DE ACCESIBILIDAD, TEMA E IDIOMA -->
+            <div class="utilidades-header">
+                <button id="btn-voz" class="btn-utilidad" title="Escuchar contenido de la página" aria-label="Leer página en voz alta">🔊</button>
+                <button id="btn-tema" class="btn-utilidad" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema">☀️</button>
+                <select id="selector-idioma" class="select-idioma" aria-label="Seleccionar idioma">
+                    <option value="es">ES</option>
+                    <option value="ca">CA</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <section class="container">
+        <h2 class="section-title">Portfolio de Voz</h2>
+        <p class="section-subtitle">Selecciona el registro que mejor se adapte a la identidad de tu marca o producción.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="tag-tono">Alta Energía • Promo</span>
+                <h3>Locución Comercial</h3>
+                <p>Estilo enérgico, dinámico y persuasivo para campañas de alto impacto.</p>
+                <audio controls src="Audios/Casino Central 3.mp3">Tu navegador no soporta audio.</audio>
+            </div>
+
+            <div class="card">
+                <span class="tag-tono">Corporativo • Sólido</span>
+                <h3>Narración Institucional Mixta</h3>
+                <p>Voz corporativa, confiable y formal para vídeos de empresa y presentaciones.</p>
+                <audio controls src="Audios/Accion Solidaria.mp3">Tu navegador no soporta audio.</audio>
+            </div>
+
+            <div class="card">
+                <span class="tag-tono">Cercano • Emotivo</span>
+                <h3>Solo Institucional</h3>
+                <p>Tono pausado, didáctico y humano ideal para campañas de concienciación.</p>
+                <audio controls src="Audios/Caritas Colecta 2013.mp3">Tu navegador no soporta audio.</audio>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 65px;">Proyectos Destacados</h2>
+        <p class="section-subtitle">Muestras reales en medios de comunicación y campañas publicitarias.</p>
+
+        <div class="grid-2">
+            <!-- VIDEO: RADIO 10 -->
+            <div class="card">
+                <span class="tag-tono">Broadcast • Radio 10</span>
+                <h3>Informativo para Radio</h3>
+                <p>Locución periodística y ritmo informativo en directo para emisora líder.</p>
+                <video controls
+                       poster="Imagenes/PORTADA DEMO VIDEO.jpg"
+                       style="width: auto; max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto;">
+                    <source src="Videos/VIDSEBARADIO10.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+            <!-- AUDIO PUBLICITARIO CON PORTADA -->
+            <div class="card">
+                <span class="tag-tono">Neutro • Publicidad</span>
+                <h3>Publicitario Neutro Caramelos Tiguana</h3>
+                <div style="width: 100%; height: 175px; overflow: hidden; border-radius: 6px; margin-bottom: 14px; background-color: #121214;">
+                    <img src="Imagenes/TIGUANAIMG.jpg" alt="Campaña Publicitaria Sebastián Sánchez" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <p>Muestra de campaña comercial en español neutro para marcas de amplia difusión.</p>
+                <audio controls src="Audios/PUBLICITARIONEUTRO.mp3">Tu navegador no soporta audio.</audio>
+            </div>
+        </div>
+
+        <!-- CTA COMERCIAL DE CONVERSIÓN DIRECTA -->
+        <div class="cta-banner-comercial">
+            <div class="cta-banner-texto">
+                <h3>👉 ¿Te gusta alguno de estos tonos para tu proyecto?</h3>
+                <p>Envíame unas líneas de tu guion y recibe una prueba de audio personalizada de 15 segundos sin compromiso.</p>
+            </div>
+            <a href="Contacto.html" class="btn-glow" style="white-space: nowrap;">Pedir Prueba / Presupuesto</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-redes-container">
+            <span class="footer-redes-titulo">Conéctate conmigo</span>
+            <div class="redes-iconos-grid">
+                <a href="https://instagram.com/sebalocutorok" target="_blank" rel="noopener noreferrer" class="red-social-btn red-social-circular red-ig" title="Instagram" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="red-social-btn red-social-circular red-fb" title="Facebook" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.59 0 9 1.588 9 4.7V8z"/></svg>
+                </a>
+
+                <a href="https://www.linkedin.com/in/sebastianlsanchez/" target="_blank" rel="noopener noreferrer" class="red-social-btn red-social-circular red-li" title="LinkedIn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                </a>
+
+                <a href="https://x.com/sebaleosanchez" target="_blank" rel="noopener noreferrer" class="red-social-btn red-social-circular red-x" title="X (@sebaleosanchez)" aria-label="X">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+
+                <a href="https://wa.me/34613083425" target="_blank" rel="noopener noreferrer" class="red-social-btn red-social-circular red-wa" title="WhatsApp: 613083425" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.26-8.41zM12.04 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+                </a>
+
+                <a href="mailto:sebalsmdq@hotmail.com" class="red-social-btn red-social-mail" title="Enviar correo">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    sebalsmdq@hotmail.com
+                </a>
+            </div>
+        </div>
+        <p style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">&copy; 2026 Sebastián Sánchez — Todos los derechos reservados</p>
+    </footer>
+
+    <!-- SCRIPTS AL FINAL -->
+    <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+    <script>
+        (function () {
+            const logoImg = document.querySelector('.logo-imagen-sls');
+            if (!logoImg) return;
+        
+            const rutaOscuro = 'Imagenes/logotipo.png';
+            const rutaClaro = 'Imagenes/logotipoblanco.png';
+        
+            const sincronizarLogo = () => {
+                const esClaro = document.body.classList.contains('modo-claro');
+                logoImg.src = esClaro ? rutaClaro : rutaOscuro;
+            };
+        
+            sincronizarLogo();
+        
+            const observer = new MutationObserver(sincronizarLogo);
+            observer.observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        })();
+        </script>
+</body>
+</html>

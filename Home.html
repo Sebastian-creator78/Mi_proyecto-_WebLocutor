@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sebastián Sánchez | Locutor Profesional &amp; Estudio Remoto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+     <style>
+      /* =========================================================
+           CABECERA, LOGOTIPO FUNDIDO Y NAVEGACIÓN UNIFICADA
+           ========================================================= */
+      .logo-container-principal {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+      }
+      .logo-imagen-sls {
+        height: 52px;
+        width: auto;
+        display: block;
+        mix-blend-mode: screen;
+        background: transparent;
+        -webkit-mask-image: radial-gradient(
+          ellipse at center,
+          #000 65%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(
+          ellipse at center,
+          #000 65%,
+          transparent 100%
+        );
+        transition:
+          filter 0.25s ease,
+          background-color 0.25s ease,
+          padding 0.25s ease;
+      }
+      .logo-textos-wrapper,
+      header .logo-textos-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+      }
+      .logo-nombre-principal,
+      header .logo-nombre-principal {
+        text-decoration: none;
+        color: #ffffff;
+        font-family: "Cormorant Garamond", Georgia, serif !important;
+        font-weight: 700 !important;
+        font-size: 1.38rem !important;
+        letter-spacing: 1px !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+        transition: color 0.2s ease;
+      }
+      .logo-nombre-principal:hover {
+        color: var(--gold, #d4af37);
+      }
+      .logo-subtitulo-secundario {
+        font-size: 0.74rem;
+        color: var(--gold, #d4af37);
+        letter-spacing: 0.4px;
+        margin-top: 2px;
+        text-align: center;
+      }
+
+      /* LIMPIEZA Y FUSIÓN CON FONDO BLANCO EN MODO CLARO */
+      body.modo-claro .logo-container-principal,
+      body.modo-claro .logo-imagen-sls,
+      body.modo-claro header .logo-container-principal img,
+      body.modo-claro header a[href*="Home"] img {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+        clip-path: none !important;
+        filter: none !important;
+        mix-blend-mode: multiply !important;
+      }
+      body.modo-claro .logo-nombre-principal,
+      body.modo-claro header .logo-nombre-principal {
+        color: var(--text-main, #111111) !important;
+      }
+      body.modo-claro .logo-subtitulo-secundario {
+        color: #9a6b00;
+      }
+
+      header nav a,
+      header nav a:link,
+      header nav a:visited {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+        transition: color 0.2s ease;
+      }
+      header nav a:hover,
+      header nav a:focus {
+        color: var(--gold, #d4af37);
+        text-decoration: none;
+      }
+      header nav a.activo,
+      header nav a[aria-current="page"] {
+        color: var(--gold, #d4af37) !important;
+        text-decoration: none;
+      }
+      body.modo-claro header nav a,
+      body.modo-claro header nav a:link,
+      body.modo-claro header nav a:visited {
+        color: var(--text-main, #111111);
+      }
+      body.modo-claro header nav a:hover,
+      body.modo-claro header nav a.activo,
+      body.modo-claro header nav a[aria-current="page"] {
+        color: #9a6b00 !important;
+      }
+
+      /* BOTÓN DEMO EN ESTUDIO PROPIO */
+      .hero-eyebrow-btn {
+        cursor: pointer;
+        font-family: inherit;
+        flex-wrap: wrap;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .hero-eyebrow-btn:hover {
+        background: rgba(212, 175, 55, 0.18);
+        border-color: var(--gold, #d4af37);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18);
+      }
+      .hero-eyebrow-btn.reproduciendo {
+        background: rgba(212, 175, 55, 0.22);
+        border-color: var(--gold-light, #f3d060);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+      }
+      .demo-eyebrow-badge {
+        margin-left: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--gold, #d4af37);
+        color: #111111;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      /* REDES CIRCULARES + CORREO */
+      .redes-iconos-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+      .red-social-circular {
+        width: 46px;
+        height: 46px;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+      }
+      .red-social-circular svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+      .red-ig {
+        background: linear-gradient(
+          45deg,
+          #f58529,
+          #dd2a7b,
+          #8134af
+        ) !important;
+        color: #fff !important;
+      }
+      .red-fb {
+        background: #1877f2 !important;
+        color: #fff !important;
+      }
+      .red-li {
+        background: #0a66c2 !important;
+        color: #fff !important;
+      }
+      .red-x {
+        background: #1a1a1d !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      }
+      .red-wa {
+        background: #25d366 !important;
+        color: #0b1410 !important;
+      }
+      .red-social-mail {
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .red-social-mail svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+      .red-social-btn:hover {
+        transform: translateY(-2px);
+      }
+      /* WHATSAPP FLOTANTE LATERAL IZQUIERDO (SIEMPRE ANCLADO AL SCROLL) */
+      .whatsapp-flotante-izq {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 20px !important;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #0b1410;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        z-index: 9999;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          bottom 0.25s ease;
+      }
+      .whatsapp-flotante-izq svg {
+        width: 26px;
+        height: 26px;
+        fill: currentColor;
+      }
+      .whatsapp-flotante-izq:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 12px 26px rgba(37, 211, 102, 0.35);
+      }
+
+      /* Si aparece la barra flotante del reproductor, sube un poco para no taparse */
+      body.con-reproductor .whatsapp-flotante-izq {
+        bottom: 84px !important;
+      }
+
+      @media (max-width: 600px) {
+        .whatsapp-flotante-izq {
+          left: 14px !important;
+          bottom: 14px !important;
+          width: 48px;
+          height: 48px;
+        }
+        body.con-reproductor .whatsapp-flotante-izq {
+          bottom: 78px !important;
+        }
+        .whatsapp-flotante-izq svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body class="home-elegante">
+    <!-- HEADER UNIFICADO -->
+    <header>
+      <a href="Home.html" class="logo-container-principal">
+        <img
+          id="logo-sls-img"
+          src="Imagenes/Logotipo.png"
+          alt="SLS Comunicación"
+          class="logo-imagen-sls"
+        />
+        <div class="logo-textos-wrapper">
+          <span class="logo-nombre-principal">SEBASTIÁN SÁNCHEZ</span>
+          <span class="logo-subtitulo-secundario" data-i18n="subtitulo"
+            >Comunicación &amp; Producciones Audiovisuales</span
+          >
+        </div>
+      </a>
+
+      <nav>
+        <a
+          href="Home.html"
+          class="activo"
+          aria-current="page"
+          data-i18n="nav_inicio"
+          >Inicio</a
+        >
+
+        <div class="menu-desplegable">
+          <button
+            type="button"
+            class="btn-desplegable"
+            data-i18n="nav_trabajos"
+          >
+            Trabajos ▼
+          </button>
+          <div class="contenido-desplegable">
+            <a href="Demos.html" data-i18n="nav_demos">🎙️ Demos de Voz</a>
+            <a href="Videos.html" data-i18n="nav_producciones"
+              >📺 Producciones</a
+            >
+            <a href="Portafolio.html" data-i18n="nav_clientes">🌍 Clientes</a>
+            <a href="Galeria.html" data-i18n="nav_galeria">🖼️ Galería</a>
+          </div>
+        </div>
+
+        <div class="menu-desplegable">
+          <button
+            type="button"
+            class="btn-desplegable"
+            data-i18n="nav_servicios"
+          >
+            Servicios ▼
+          </button>
+          <div class="contenido-desplegable">
+            <a href="Locucion.html" data-i18n="nav_locucion"
+              >🎧 Locución Comercial</a
+            >
+            <a href="Doblaje.html" data-i18n="nav_doblaje"
+              >🎭 Doblaje &amp; Elenco</a
+            >
+            <a href="Estudio.html" data-i18n="nav_estudio">🖥️ Estudio Remoto</a>
+          </div>
+        </div>
+
+        <a href="Noticias.html" data-i18n="nav_noticias">Noticias</a>
+        <a href="Contacto.html" data-i18n="nav_contacto">Contacto</a>
+
+        <img
+          src="Imagenes/BAND AR ES.jpg"
+          alt="Mercado Argentina y España"
+          class="bandera-header"
+        />
+
+        <div class="utilidades-header">
+          <button
+            type="button"
+            id="btn-voz"
+            class="btn-utilidad"
+            title="Escuchar contenido de la página"
+            aria-label="Leer página en voz alta"
+          >
+            🔊
+          </button>
+          <button
+            type="button"
+            id="btn-tema"
+            class="btn-utilidad"
+            title="Cambiar entre modo claro y oscuro"
+            aria-label="Cambiar tema"
+          >
+            ☀️
+          </button>
+          <select
+            id="selector-idioma"
+            class="select-idioma"
+            aria-label="Seleccionar idioma"
+          >
+            <option value="es">ES</option>
+            <option value="ca">CA</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PORTADA PRINCIPAL ALINEADA -->
+    <div class="seccion-unificada-fondo">
+      <section class="hero-elegante container">
+        <div class="hero-elegante-grid">
+          <div class="hero-columna-texto">
+            <button
+              type="button"
+              id="btn-demo-estudio"
+              class="hero-eyebrow hero-eyebrow-btn"
+              data-audio="Audios/Bapro-1.mp3"
+              aria-pressed="false"
+              title="Reproducir o pausar demo Bapro 1.mp3"
+            >
+              <span class="punto-parpadeante"></span>
+              <span>ESTUDIO PROPIO • BARCELONA &amp; BUENOS AIRES</span>
+              <span id="estado-demo-estudio" class="demo-eyebrow-badge"
+                >▶ ESCUCHAR DEMO</span
+              >
+            </button>
+
+            <h1 class="hero-titulo-elegante">
+              La voz no resuelve... <em>la intención la marca</em>
+            </h1>
+
+            <p class="hero-bajada-elegante">
+              Locución comercial, institucional, doblaje y narrativa con estudio
+              remoto broadcast para marcas, agencias y productoras.
+            </p>
+
+            <div class="hero-acciones-alineadas">
+              <a href="Contacto.html" class="btn-dorado-fino"
+                >Solicitar Presupuesto / Casting</a
+              >
+              <a href="Demos.html" class="btn-borde-fino">🎙️ Escuchar Demos</a>
+            </div>
+          </div>
+
+          <div class="hero-columna-foto">
+            <div class="tarjeta-retrato-elegante">
+              <img
+                src="Imagenes/MICRO01.jpg"
+                alt="Micrófono y Estudio de Locución Sebastián Sánchez"
+              />
+              <div class="pie-retrato-elegante">
+                <div>
+                  <strong>Estudio Remoto Broadcast</strong>
+                  <span style="white-space: nowrap"
+                    >LOCUCIÓN, PRODUCCIÓN &amp; AUDIO</span
+                  >
+                </div>
+                <a
+                  href="Estudio.html"
+                  class="enlace-fino"
+                  style="white-space: nowrap"
+                  >Ver estudio &rarr;</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUENTE TRANSATLÁNTICO Y FLUJO DE ESTUDIO -->
+      <section class="puente-estudio-banda" id="puente-estudio">
+        <div class="container puente-estudio-grid">
+          <div class="puente-bloque puente-bloque-horarios">
+            <span class="puente-etiqueta">PUENTE EN VIVO</span>
+            <div class="puente-relojes">
+              <div class="reloj-ciudad">
+                <span class="reloj-etiqueta">Barcelona / Vilanova</span>
+                <strong id="hora-bcn" class="reloj-valor">--:--</strong>
+              </div>
+              <span class="puente-flecha" aria-hidden="true">⇄</span>
+              <div class="reloj-ciudad">
+                <span class="reloj-etiqueta">Buenos Aires</span>
+                <strong id="hora-bsas" class="reloj-valor">--:--</strong>
+              </div>
+            </div>
+            <span class="puente-detalle"
+              >Corresponsalía y grabación remota ES ↔ AR</span
+            >
+          </div>
+
+          <div class="puente-bloque">
+            <span class="puente-etiqueta">FORMATO DE ENTREGA</span>
+            <strong class="puente-dato-principal"
+              >WAV &amp; MP3 Broadcast</strong
+            >
+            <span class="puente-detalle"
+              >Audio limpio, listo para corte, emisión o edición</span
+            >
+          </div>
+
+          <div class="puente-bloque">
+            <span class="puente-etiqueta">DINÁMICA DE TRABAJO</span>
+            <strong class="puente-dato-principal"
+              >Envío directo o en vivo</strong
+            >
+            <span class="puente-detalle"
+              >Coordinación ágil por WhatsApp, correo o sesión remota</span
+            >
+          </div>
+
+          <div class="puente-bloque">
+            <span class="puente-etiqueta">OFICIO DE AIRE</span>
+            <strong class="puente-dato-principal"
+              >Radio, móvil &amp; eventos</strong
+            >
+            <span class="puente-detalle"
+              >Criterio periodístico y comercial en cada guion</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- HISTORIAL PROFESIONAL + FOTO DE SEBASTIÁN ALINEADA -->
+    <section class="container seccion-home-limpia">
+      <div class="cabecera-alineada">
+        <span class="etiqueta-fina">Historial Profesional</span>
+        <h2 class="titulo-editorial">
+          Más de dos décadas detrás del micrófono
+        </h2>
+        <p class="subtitulo-editorial">
+          Un recorrido construido en radio, noticias y producción de audio entre
+          Buenos Aires y Barcelona.
+        </p>
+      </div>
+
+      <div class="grid-historial-alineado">
+        <div class="marco-retrato-secundario tarjeta-retrato-elegante">
+          <div class="badge-estudio badge-estudio-ajustado">
+            <span class="punto-parpadeante"></span> En Estudio Remoto
+          </div>
+          <img
+            src="Imagenes/FOTOS EN LA RADIO/foto-ia-seba-radio.jpg"
+            alt="Sebastián Sánchez Locutor"
+          />
+          <div class="pie-retrato-elegante">
+            <div>
+              <strong>Sebastián Sánchez</strong>
+              <span class="subtitulo-un-renglon"
+                >DE BUENOS AIRES A BARCELONA</span
+              >
+            </div>
+            <a
+              href="Videos.html"
+              class="enlace-fino"
+              style="white-space: nowrap"
+              >Ver producciones &rarr;</a
+            >
+          </div>
+        </div>
+
+        <div class="columna-historial-subida">
+          <div
+            class="historial-scroll-box"
+            tabindex="0"
+            aria-label="Historial profesional completo"
+          >
+            <p class="texto-historial">
+              Hace más de 22 años que vivo con la luz roja encendida y el
+              auricular puesto. Me formé en el pulso real del aire, participando
+              en ciclos radiales de alcance nacional y en emisoras de peso como
+              <strong>Radio 10</strong>, <strong>Radio Del Plata</strong> y
+              <strong>AM990</strong>, donde cada segundo cuenta y no hay red
+              cuando salís en vivo.
+            </p>
+            <p class="texto-historial">
+              Le puse voz a infinidad de
+              <strong>marcas de Argentina</strong> —desde campañas directas y
+              con gancho comercial hasta mensajes institucionales que necesitan
+              credibilidad al primer golpe de oído—, entendiendo rápido qué
+              busca el oyente y qué necesita el anunciante para que el mensaje
+              entre y quede.
+            </p>
+            <p class="texto-historial">
+              También me tocó bajar del estudio al barro de la noticia: integré
+              <strong>servicios informativos</strong> y salí a reportar la
+              actualidad desde el <strong>móvil como cronista</strong>, con el
+              micrófono en la mano, la adrenalina del momento y la obligación de
+              contar claro lo que está pasando ahí mismo.
+            </p>
+            <p class="texto-historial">
+              Cuando el escenario pide presencia, también hice lo mío como
+              <strong>locutor y conductor de eventos</strong>, llevando el ritmo
+              del público, sosteniendo la energía de la sala y resolviendo
+              cualquier imprevisto con cintura y naturalidad.
+            </p>
+            <p class="texto-historial">
+              Hoy, desde <strong>España hacia Argentina</strong>, sigo conectado
+              a la noticia como <strong>corresponsal de actualidad</strong> y
+              grabo desde mi <strong>estudio remoto</strong> con calidad
+              broadcast para marcas, agencias y productoras de ambos lados del
+              Atlántico y del mundo. Mismo oficio, más kilómetros encima y la
+              misma intención intacta cada vez que se abre el micrófono.
+            </p>
+          </div>
+          <span class="aviso-scroll-historial"
+            >Desliza para leer el recorrido completo ↓</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS CON ENLACES DIRECTOS -->
+    <section class="container seccion-home-limpia">
+      <div class="cabecera-alineada">
+        <span class="etiqueta-fina">Servicios &amp; Especialidades</span>
+        <h2 class="titulo-editorial">Precisión vocal para cada formato</h2>
+        <p class="subtitulo-editorial">
+          Accede directamente a cada área para revisar detalles, registros y
+          muestras.
+        </p>
+      </div>
+
+      <div class="grid-servicios-fino">
+        <a href="Locucion.html" class="tarjeta-servicio-fino">
+          <span class="icono-fino">🎧</span>
+          <h3>Locución Comercial</h3>
+          <p>
+            Spots, campañas, marcas y piezas promocionales con intención clara y
+            naturalidad.
+          </p>
+          <span class="enlace-fino">Ir a Locución →</span>
+        </a>
+
+        <a href="Doblaje.html" class="tarjeta-servicio-fino">
+          <span class="icono-fino">🎭</span>
+          <h3>Doblaje &amp; Elenco</h3>
+          <p>
+            Interpretación, narrativa, documentales y registros adaptados a cada
+            guion.
+          </p>
+          <span class="enlace-fino">Ir a Doblaje →</span>
+        </a>
+
+        <a href="Estudio.html" class="tarjeta-servicio-fino">
+          <span class="icono-fino">🖥️</span>
+          <h3>Estudio Remoto</h3>
+          <p>
+            Cabina tratada acústicamente y grabación remota con fidelidad
+            profesional.
+          </p>
+          <span class="enlace-fino">Ir a Estudio →</span>
+        </a>
+
+        <a href="Portafolio.html" class="tarjeta-servicio-fino">
+          <span class="icono-fino">🌍</span>
+          <h3>Clientes &amp; Medios</h3>
+          <p>Recorrido por emisoras, producciones y proyectos realizados.</p>
+          <span class="enlace-fino">Ver Clientes →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- VALORACIONES Y RESEÑAS (CLIENTES, MEDIOS Y COLEGAS) -->
+    <section
+      class="container seccion-home-limpia"
+      id="valoraciones-trayectoria"
+    >
+      <div class="cabecera-alineada">
+        <span class="etiqueta-fina">Respaldo &amp; Trayectoria</span>
+        <h2 class="titulo-editorial">
+          Lo que dicen clientes, medios y colegas
+        </h2>
+        <p class="subtitulo-editorial">
+          Experiencias de trabajo en locución, aire, corresponsalía y
+          producción, más un espacio abierto para dejar tu reseña.
+        </p>
+      </div>
+
+      <div class="grid-resenas-principal">
+        <!-- COLUMNA IZQUIERDA: RESEÑAS PUBLICADAS -->
+        <div class="columna-resenas-lista" id="lista-resenas-publicadas">
+          <article class="tarjeta-resena-item">
+            <div class="resena-encabezado">
+              <div>
+                <strong class="resena-autor"
+                  >Producción Radial • Buenos Aires</strong
+                >
+                <span class="resena-rol">Aire, informativos y pases</span>
+              </div>
+              <span class="resena-estrellas" aria-label="5 de 5 estrellas"
+                >★★★★★</span
+              >
+            </div>
+            <p class="resena-texto">
+              “Ritmo de aire, lectura limpia y cero vueltas cuando la noticia
+              entra caliente. Tanto en estudio como desde el móvil responde con
+              solvencia.”
+            </p>
+          </article>
+
+          <article class="tarjeta-resena-item">
+            <div class="resena-encabezado">
+              <div>
+                <strong class="resena-autor"
+                  >Agencia &amp; Marca Comercial</strong
+                >
+                <span class="resena-rol"
+                  >Locución comercial y estudio remoto</span
+                >
+              </div>
+              <span class="resena-estrellas" aria-label="5 de 5 estrellas"
+                >★★★★★</span
+              >
+            </div>
+            <p class="resena-texto">
+              “Entiende rápido la intención del guion, entrega audio prolijo y a
+              tiempo, y resuelve variantes de tono sin perder naturalidad.”
+            </p>
+          </article>
+        </div>
+
+        <!-- COLUMNA DERECHA: CAJA PARA DEJAR UNA VALORACIÓN -->
+        <div class="caja-nueva-resena">
+          <span class="etiqueta-fina">Dejá tu comentario</span>
+          <h3>Sumá tu valoración</h3>
+          <p class="subtitulo-caja-resena">
+            ¿Trabajamos juntos en radio, medios, eventos o locución? Compartí tu
+            experiencia.
+          </p>
+
+          <form id="form-nueva-resena" class="form-resena-home">
+            <div class="form-group">
+              <label for="resena-nombre">Nombre y apellido</label>
+              <input
+                type="text"
+                id="resena-nombre"
+                name="nombre"
+                placeholder="Ej. Martín Gómez"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="resena-vinculo">Vínculo / Ámbito</label>
+              <select id="resena-vinculo" name="vinculo">
+                <option value="Colega de radio / medios">
+                  Colega de radio / medios
+                </option>
+                <option value="Cliente / Marca">Cliente / Marca</option>
+                <option value="Productora / Agencia">
+                  Productora / Agencia
+                </option>
+                <option value="Evento / Producción">Evento / Producción</option>
+                <option value="Oyente / Comunidad">Oyente / Comunidad</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="resena-puntuacion">Valoración</label>
+              <select id="resena-puntuacion" name="puntuacion">
+                <option value="5">★★★★★ (5 / 5)</option>
+                <option value="4">★★★★☆ (4 / 5)</option>
+                <option value="3">★★★☆☆ (3 / 5)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="resena-comentario">Tu reseña</label>
+              <textarea
+                id="resena-comentario"
+                name="comentario"
+                rows="3"
+                placeholder="Contá cómo fue trabajar o compartir aire, proyectos o producciones..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-dorado-fino btn-enviar-resena">
+              Publicar reseña
+            </button>
+            <p
+              id="mensaje-estado-resena"
+              class="mensaje-estado-resena"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE DE CONTACTO -->
+    <section class="container seccion-home-limpia seccion-cierre-fino">
+      <div class="bloque-cierre-directo">
+        <div class="contenido-cierre-fino">
+          <span class="etiqueta-fina">Disponibilidad y Presupuestos</span>
+          <h2 class="titulo-editorial">¿Empezamos con tu próximo proyecto?</h2>
+          <p class="subtitulo-editorial">
+            Envíame tu guion, referencia o consulta y coordinamos la grabación
+            de forma directa.
+          </p>
+        </div>
+        <div class="hero-acciones-alineadas">
+          <a href="Contacto.html" class="btn-dorado-fino">Ir a Contacto</a>
+          <a href="Videos.html" class="btn-borde-fino">Ver Producciones</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-redes-container">
+        <span class="footer-redes-titulo">Conéctate conmigo</span>
+        <div class="redes-iconos-grid">
+          <a
+            href="https://instagram.com/sebalocutorok"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="red-social-btn red-social-circular red-ig"
+            title="Instagram"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+              />
+            </svg>
+          </a>
+
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="red-social-btn red-social-circular red-fb"
+            title="Facebook"
+            aria-label="Facebook"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.59 0 9 1.588 9 4.7V8z"
+              />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/sebastianlsanchez/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="red-social-btn red-social-circular red-li"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"
+              />
+            </svg>
+          </a>
+
+          <a
+            href="https://x.com/sebaleosanchez"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="red-social-btn red-social-circular red-x"
+            title="X (@sebaleosanchez)"
+            aria-label="X"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              />
+            </svg>
+          </a>
+
+          <a
+            href="https://wa.me/34613083425"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="red-social-btn red-social-circular red-wa"
+            title="WhatsApp: 613083425"
+            aria-label="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.26-8.41zM12.04 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <a
+      href="https://wa.me/34613083425"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-flotante-izq"
+      title="Escribir por WhatsApp: 613083425"
+      aria-label="Escribir por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.26-8.41zM12.04 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"
+        />
+      </svg>
+    </a>
+    <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+  </body>
+</html>
