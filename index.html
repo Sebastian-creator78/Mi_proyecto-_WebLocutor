@@ -21,31 +21,28 @@
         gap: 15px;
         text-decoration: none;
       }
-    #logo-sls-img {
-    height: 120px !important;
+    #logo-sls-img,
+.logo-imagen-sls {
+    height: 80px !important;
+    max-height: none !important;
     width: auto !important;
-    margin: -25px 0;
+    margin: -10px 0 !important;
     display: block;
     mix-blend-mode: screen;
     background: transparent;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
     mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
     transition: filter 0.25s ease, background-color 0.25s ease;
-     }
-      .logo-textos-wrapper,
-      header .logo-textos-wrapper {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-      }
-       @media (max-width: 768px) {
+}
+
+@media (max-width: 768px) {
+    #logo-sls-img,
     .logo-imagen-sls {
-        height: 85px !important;
-        margin: -15px 0;
+        height: 56px !important;
+        margin: -4px 0 !important;
     }
 }
+
       .logo-nombre-principal,
       header .logo-nombre-principal {
         text-decoration: none;
