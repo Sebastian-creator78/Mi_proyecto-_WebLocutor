@@ -21,27 +21,17 @@
         gap: 15px;
         text-decoration: none;
       }
-      .logo-imagen-sls {
-        height: 95px;
-        width: auto;
-        display: block;
-        mix-blend-mode: screen;
-        background: transparent;
-        -webkit-mask-image: radial-gradient(
-          ellipse at center,
-          #000 65%,
-          transparent 100%
-        );
-        mask-image: radial-gradient(
-          ellipse at center,
-          #000 65%,
-          transparent 100%
-        );
-        transition:
-          filter 0.25s ease,
-          background-color 0.25s ease,
-          padding 0.25s ease;
-      }
+     .logo-imagen-sls {
+    height: 120px !important;
+    width: auto !important;
+    margin: -25px 0;
+    display: block;
+    mix-blend-mode: screen;
+    background: transparent;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+    transition: filter 0.25s ease, background-color 0.25s ease;
+     }
       .logo-textos-wrapper,
       header .logo-textos-wrapper {
         display: flex !important;
@@ -50,6 +40,12 @@
         justify-content: center !important;
         text-align: center !important;
       }
+       @media (max-width: 768px) {
+    .logo-imagen-sls {
+        height: 85px !important;
+        margin: -15px 0;
+    }
+}
       .logo-nombre-principal,
       header .logo-nombre-principal {
         text-decoration: none;
