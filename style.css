@@ -196,7 +196,7 @@ nav a.active {
 }
 
 .logo-imagen-sls {
-    height: 85px;
+    height: 120px;
     width: auto;
     display: block;
     mix-blend-mode: screen;
@@ -2241,7 +2241,7 @@ body.modo-claro header img[alt*="SLS"] {
     filter: invert(1) hue-rotate(180deg) brightness(1.45) contrast(0.9) !important;
 }
 .logo-imagen-sls {
-    height: 85px;
+    height: 120px;
     width: auto;
     display: block;
     mix-blend-mode: screen;
