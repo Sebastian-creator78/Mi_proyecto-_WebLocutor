@@ -2241,7 +2241,7 @@ body.modo-claro header img[alt*="SLS"] {
     filter: invert(1) hue-rotate(180deg) brightness(1.45) contrast(0.9) !important;
 }
 .logo-imagen-sls {
-    height: 52px;
+    height: 82px;
     width: auto;
     display: block;
     mix-blend-mode: screen;
