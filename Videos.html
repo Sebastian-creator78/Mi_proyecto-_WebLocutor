@@ -13,15 +13,28 @@
             gap: 15px;
             text-decoration: none;
         }
-        .logo-imagen-sls {
-            height: 95px;
-            width: auto;
-            display: block;
-            mix-blend-mode: screen;
-            background: transparent;
-            -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
-            mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
-        }
+     #logo-sls-img,
+.logo-imagen-sls {
+    height: 80px !important;
+    max-height: none !important;
+    width: auto !important;
+    margin: -10px 0 !important;
+    display: block;
+    mix-blend-mode: screen;
+    background: transparent;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 65%, transparent 100%);
+    transition: filter 0.25s ease, background-color 0.25s ease;
+}
+
+@media (max-width: 768px) {
+    #logo-sls-img,
+    .logo-imagen-sls {
+        height: 56px !important;
+        margin: -4px 0 !important;
+    }
+}
+
         body.modo-claro .logo-imagen-sls {
             mix-blend-mode: normal;
             -webkit-mask-image: none;
