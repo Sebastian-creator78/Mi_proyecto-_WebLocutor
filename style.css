@@ -6,7 +6,7 @@
     --bg-card: #1a1a1e;
     --bg-card-hover: #202026;
     --gold: #d4af37;
-    --gold-light: #f3d060;
+    --gold-light: #f3d060; 
     --gold-glow: rgba(212, 175, 55, 0.35);
     --text-main: #ffffff;
     --text-muted: #cccccc;
@@ -2241,7 +2241,7 @@ body.modo-claro header img[alt*="SLS"] {
     filter: invert(1) hue-rotate(180deg) brightness(1.45) contrast(0.9) !important;
 }
 .logo-imagen-sls {
-    height: 82px;
+    height: 85px;
     width: auto;
     display: block;
     mix-blend-mode: screen;
