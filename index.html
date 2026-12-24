@@ -871,5 +871,46 @@
     </a>
     <script src="reproductor.js"></script>
     <script src="accesibilidad.js"></script>
+        <script src="reproductor.js"></script>
+    <script src="accesibilidad.js"></script>
+
+<!-- VENTANA EMERGENTE DE NAVIDAD -->
+<div id="modal-navidad" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 99999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;">
+    <div style="background: #1a1a1a; border: 2px solid #d4af37; border-radius: 15px; max-width: 440px; width: 100%; padding: 35px 25px; text-align: center; color: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.8); position: relative; font-family: Arial, sans-serif;">
+        <span onclick="cerrarNavidad()" style="position: absolute; top: 12px; right: 18px; font-size: 26px; color: #aaaaaa; cursor: pointer; line-height: 1;">&times;</span>
+        <div style="font-size: 46px; margin-bottom: 10px;">🎄✨🎙️</div>
+        <h2 style="color: #d4af37; margin: 0 0 12px 0; font-size: 24px;">¡Felices Fiestas!</h2>
+        <p style="color: #e0e0e0; font-size: 16px; line-height: 1.5; margin-bottom: 25px;">
+            En estas fechas tan especiales, quiero desearte una <strong>Feliz Navidad</strong> y un próspero Año Nuevo lleno de grandes proyectos y buenas historias.<br><br>
+            <em>— Sebastián Sánchez | Locutor</em>
+        </p>
+        <button onclick="cerrarNavidad()" style="background: #d4af37; color: #121212; border: none; padding: 12px 28px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer;">
+            Entrar a la web
+        </button>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', function() {
+        if (!sessionStorage.getItem('saludoNavidadVisto')) {
+            document.getElementById('modal-navidad').style.display = 'flex';
+        }
+    });
+
+    function cerrarNavidad() {
+        document.getElementById('modal-navidad').style.display = 'none';
+        sessionStorage.setItem('saludoNavidadVisto', 'true');
+    }
+
+    document.getElementById('modal-navidad').addEventListener('click', function(e) {
+        if (e.target === this) {
+            cerrarNavidad();
+        }
+    });
+</script>
+
+  </body>
+</html>
+
   </body>
 </html>
