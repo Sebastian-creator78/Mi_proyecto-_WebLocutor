@@ -871,11 +871,16 @@
     </a>
     <script src="reproductor.js"></script>
     <script src="accesibilidad.js"></script>
-    <!-- VENTANA EMERGENTE DE NAVIDAD CON BANNER -->
-<div id="modal-navidad" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 99999; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box;">
-    <div style="position: relative; max-width: 380px; width: 100%; text-align: center;">
-        <span onclick="cerrarNavidad()" title="Cerrar" style="position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; background: rgba(0, 0, 0, 0.7); border: 1px solid #d4af37; border-radius: 50%; font-size: 22px; color: #d4af37; cursor: pointer; display: flex; justify-content: center; align-items: center; line-height: 1; z-index: 10;">&times;</span>
-        <img src="Imagenes/Navidad.png.jpeg" alt="Feliz Navidad - Sebastián Sánchez" style="width: 100%; max-height: 85vh; object-fit: contain; border-radius: 14px; border: 2px solid #d4af37; box-shadow: 0 10px 35px rgba(0,0,0,0.9); display: block; margin: 0 auto;">
+   <!-- VENTANA EMERGENTE DE NAVIDAD CON BANNER -->
+<div id="modal-navidad" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.88); z-index: 99999; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box;">
+    <div style="position: relative; max-width: 360px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <button type="button" onclick="cerrarNavidad()" title="Cerrar" aria-label="Cerrar" style="position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; padding: 0; margin: 0; background: rgba(15, 25, 20, 0.85); border: 1.5px solid #d4af37; border-radius: 50%; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #d4af37; cursor: pointer; display: flex; justify-content: center; align-items: center; line-height: 1; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.6);">✕</button>
+        
+        <img src="Imagenes/Navidad.png.jpeg" alt="Feliz Navidad - Sebastián Sánchez" style="width: 100%; max-height: 74vh; object-fit: contain; border-radius: 14px; border: 2px solid #d4af37; box-shadow: 0 10px 35px rgba(0,0,0,0.9); display: block;">
+        
+        <button type="button" onclick="cerrarNavidad()" style="margin-top: 14px; background: linear-gradient(135deg, #e5c158, #b8860b); color: #0f1a14; border: 1px solid #f5dfa0; padding: 11px 26px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; border-radius: 30px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.7); letter-spacing: 0.3px;">
+            Ingresar a la web <span style="font-size: 18px; line-height: 1;">→</span>
+        </button>
     </div>
 </div>
 
@@ -897,6 +902,7 @@
         }
     });
 </script>
+
 
       </body>
 </html>
